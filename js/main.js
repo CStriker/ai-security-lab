@@ -135,21 +135,22 @@
   const publications = typeof PUBLICATIONS !== "undefined" ? PUBLICATIONS : [];
   // A paper can remain in News while still counting in publication totals.
   const listedPublications = publications.filter((item) => item.showInPublications !== false);
+  const publicationListYear = (item) => item.publishedOnline ? Number(item.publishedOnline.slice(0, 4)) : item.year;
   const patents = typeof PATENTS !== "undefined" ? PATENTS : [];
   const publicationList = document.querySelector('[data-render="pub-list"]');
   if (publicationList) {
-    const years = [...new Set(listedPublications.map((item) => item.year))].sort((a, b) => b - a);
+    const years = [...new Set(listedPublications.map(publicationListYear))].sort((a, b) => b - a);
     publicationList.innerHTML = years.map((year) => `
       <section class="pub-year reveal" aria-label="${year}">
         <h3 class="pub-year-head"><span class="yr">${year}</span><span class="line"></span></h3>
-        ${listedPublications.filter((item) => item.year === year).map((item) => {
+        ${listedPublications.filter((item) => publicationListYear(item) === year).map((item) => {
           const noteKo = item.noteKo ?? item.note?.split(" · ")[0] ?? "";
           const noteEn = item.noteEn ?? item.note?.split(" · ")[1] ?? "";
           return `<article class="pub-item">
             <div class="pub-type">${bi(item.type === "journal" ? "학술지" : "학술대회", item.type === "journal" ? "Journal" : "Conference")}</div>
             <div><h4 class="pub-title">${bi(item.titleKo, item.titleEn || item.titleKo)}</h4>
               <p class="pub-authors">${fmtAuthors(item.authors)}</p>
-              <div class="pub-venue"><span class="publication-venue-name">${escapeHtml(item.venue)}</span>
+              <div class="pub-venue"><span class="publication-venue-name">${escapeHtml(item.venue)}${publicationListYear(item) !== item.year ? ` (${escapeHtml(item.year)})` : ""}</span>
                 <div class="publication-meta"><span class="tag publication-status">${item.status === "accepted" ? bi("채택", "Accepted") : bi("게재", "Published")}</span>
                   ${noteKo || noteEn ? `<span class="publication-note">${bi(noteKo, noteEn)}</span>` : ""}
                   ${item.publishedOnline ? `<span class="publication-note">${bi(`온라인 게재 ${fmtDate(item.publishedOnline, "ko")}`, `Published online ${fmtDate(item.publishedOnline, "en")}`)}</span>` : ""}</div>

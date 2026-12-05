@@ -29,8 +29,8 @@ const NEWS = [
     titleEn: "VulScope: Software vulnerability detection via local context analysis and verification",
     subtitleKo: "Empirical Software Engineering 온라인 게재",
     subtitleEn: "Published online in Empirical Software Engineering",
-    bodyKo: "김현준 교수가 공동 제1저자로 참여한 논문이 2026년 12월 5일 온라인 게재되었습니다. 소프트웨어 취약점을 국소 문맥 분석과 검증을 통해 탐지하는 연구로, Empirical Software Engineering 32권, 논문 번호 77(2027)에 수록되었습니다.",
-    bodyEn: "Co-first-authored by Prof. Hyunjun Kim, this paper was published online on December 5, 2026. It studies software vulnerability detection through local context analysis and verification and appears in Empirical Software Engineering, volume 32, article 77 (2027).",
+    bodyKo: "김현준 교수가 공동 제1저자로 참여한 논문이 2026년 12월 5일 Empirical Software Engineering에 온라인 게재되었습니다. 소프트웨어 취약점을 국소 문맥 분석과 검증을 통해 탐지하는 연구입니다.",
+    bodyEn: "Co-first-authored by Prof. Hyunjun Kim, this paper was published online in Empirical Software Engineering on December 5, 2026. It studies software vulnerability detection through local context analysis and verification.",
     sourceUrl: "https://doi.org/10.1007/s10664-026-10884-6",
   },
   {
@@ -61,7 +61,8 @@ const NEWS = [
 /* ---------------- PUBLICATIONS ---------------- */
 /* type: "journal" | "conference"; status: "published" | "accepted".
  * authors uses "**Name**" to bold the PI. Keep accepted papers distinct from published papers.
- * Published-paper year is the formal publication year. For a journal accepted
+ * Published-paper year is the formal citation year; the list uses the online
+ * publication year when publishedOnline is supplied. For a journal accepted
  * but not yet published, use its acceptance year until publication details exist.
  * showInPublications: false counts a paper in totals but leaves it out of the publication list.
  */
