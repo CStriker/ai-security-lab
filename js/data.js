@@ -76,7 +76,7 @@ const PUBLICATIONS = [
     titleKo: "VulScope: Software vulnerability detection via local context analysis and verification",
     titleEn: "VulScope: Software vulnerability detection via local context analysis and verification",
     authors: "**Hyunjun Kim**, Younghan Lee, Woorim Han, Subin Yun, Kang-Won Lee, Yunheung Paek",
-    venue: "Empirical Software Engineering, vol. 32, no. 2, article 77",
+    venue: "Empirical Software Engineering, vol. 32, article 77",
     noteKo: "공동 제1저자",
     noteEn: "Co-first author",
     linkLabel: "DOI",
