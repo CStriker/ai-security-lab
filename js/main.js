@@ -151,7 +151,8 @@
               <p class="pub-authors">${fmtAuthors(item.authors)}</p>
               <div class="pub-venue"><span class="publication-venue-name">${escapeHtml(item.venue)}</span>
                 <div class="publication-meta"><span class="tag publication-status">${item.status === "accepted" ? bi("채택", "Accepted") : bi("게재", "Published")}</span>
-                  ${noteKo || noteEn ? `<span class="publication-note">${bi(noteKo, noteEn)}</span>` : ""}</div>
+                  ${noteKo || noteEn ? `<span class="publication-note">${bi(noteKo, noteEn)}</span>` : ""}
+                  ${item.publishedOnline ? `<span class="publication-note">${bi(`온라인 게재 ${fmtDate(item.publishedOnline, "ko")}`, `Published online ${fmtDate(item.publishedOnline, "en")}`)}</span>` : ""}</div>
                 ${item.link ? externalLink(item.link, item.linkLabel || "논문", item.linkLabel || "Paper") : ""}
               </div>
             </div>
