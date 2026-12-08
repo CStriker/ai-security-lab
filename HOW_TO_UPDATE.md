@@ -43,7 +43,9 @@
 },
 ```
 
-`showInPublications: false`인 항목은 실적 집계에 포함하되 논문 실적 목록에는 노출하지 않습니다. 현재 CyBiasBench는 NeurIPS 2026 Evaluations & Datasets Track 채택 및 포스터 발표 예정 소식을 새소식에 안내하고 집계에 포함합니다. VulScope는 2026년 12월 5일 온라인 게재되어 논문 실적 목록에도 표시합니다. 정식 게재 또는 학술대회 발표가 확인되면 해당 실적의 `status`를 `published`로 바꾸고, 실제 발행연도·저자 순서·권호·DOI를 확인해 입력한 뒤 `showInPublications`를 `true`로 바꿉니다. 학술대회 발표 여부만으로 학술지 게재 상태를 변경하지 않습니다. 학술지의 온라인 게재일과 정식 인용연도가 다르면 `year`에는 인용연도를, `publishedOnline`에는 온라인 게재일을 입력합니다. 예를 들어 VulScope의 `year`는 2027, `publishedOnline`은 `2026-12-05`이며 새소식 날짜도 온라인 게재일을 사용합니다. 논문 목록은 `publishedOnline`이 있으면 그 연도(이 예에서는 2026) 아래에 표시하고, 없으면 `year`로 분류합니다. 목록 분류연도와 인용연도가 다르면 학술지 정보 뒤에 인용연도(2027)를 함께 표시합니다.
+`showInPublications: false`인 항목은 실적 집계에 포함하되 논문 실적 목록에는 노출하지 않습니다. CyBiasBench는 2026년 12월 8일 NeurIPS 2026 Evaluations & Datasets Track 포스터 발표를 마쳐 게재 실적으로 전환했으며 논문 목록에도 표시합니다. VulScope는 2026년 12월 5일 온라인 게재되어 논문 실적 목록에도 표시합니다. 정식 게재 또는 학술대회 발표가 확인되면 해당 실적의 `status`를 `published`로 바꾸고, 실제 발행연도·저자 순서·권호·DOI를 확인해 입력한 뒤 `showInPublications`를 `true`로 바꿉니다. 학술대회 발표 여부만으로 학술지 게재 상태를 변경하지 않습니다. 학술지의 온라인 게재일과 정식 인용연도가 다르면 `year`에는 인용연도를, `publishedOnline`에는 온라인 게재일을 입력합니다. 예를 들어 VulScope의 `year`는 2027, `publishedOnline`은 `2026-12-05`이며 새소식 날짜도 온라인 게재일을 사용합니다. 논문 목록은 `publishedOnline`이 있으면 그 연도(이 예에서는 2026) 아래에 표시하고, 없으면 `year`로 분류합니다. 목록 분류연도와 인용연도가 다르면 학술지 정보 뒤에 인용연도(2027)를 함께 표시합니다.
+
+Early Access로 온라인 게재된 논문은 `status: "published"`로 집계하고, `venue`에 Early Access를 명시합니다. 온라인 게재일과 DOI를 확인해 입력하며, 임시 페이지(예: 1–1)나 미확정 권호는 넣지 않습니다. The Trident는 2026년 12월 2일 IEEE Access Early Access로 게재되었습니다.
 
 논문 전체·게재·채택 건수는 논문 데이터에서, 연구 관련 등록 특허 수는 `PATENTS`에서 자동 계산합니다. 홈페이지의 특허 목록에는 연구 관련 특허만 넣습니다. 인용 수·h-index를 고정 숫자로 별도 입력하지 않습니다. 연구자의 최신 인용 실적은 사이트의 Google Scholar 링크에서 확인할 수 있습니다.
 
